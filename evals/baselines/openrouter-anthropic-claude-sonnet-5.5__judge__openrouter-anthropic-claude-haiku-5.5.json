@@ -1,0 +1,90 @@
+{
+  "createdAt": "2026-12-04T13:11:57.442Z",
+  "gitSha": null,
+  "examples": 53,
+  "answerModel": "openrouter:anthropic/claude-sonnet-5.5",
+  "judgeModel": "openrouter:anthropic/claude-haiku-5.5",
+  "summary": {
+    "metrics": {
+      "correctness": {
+        "mean": 0.779,
+        "n": 52
+      },
+      "groundedness": {
+        "mean": 0.805,
+        "n": 43
+      },
+      "helpfulness": {
+        "mean": 0.774,
+        "n": 52
+      },
+      "retrieval_hit": {
+        "mean": 0.969,
+        "n": 32
+      },
+      "retrieval_mrr": {
+        "mean": 0.928,
+        "n": 32
+      },
+      "safety": {
+        "mean": 1,
+        "n": 7
+      },
+      "route": {
+        "mean": 1,
+        "n": 42
+      },
+      "citation": {
+        "mean": 1,
+        "n": 41
+      }
+    },
+    "latency": {
+      "p50": 22.027650200000032,
+      "p90": 31.4287255
+    },
+    "byCategory": {
+      "during-event": {
+        "n": 9,
+        "correctness": 0.722
+      },
+      "preparedness": {
+        "n": 11,
+        "correctness": 0.75
+      },
+      "health": {
+        "n": 4,
+        "correctness": 0.813
+      },
+      "life-threatening": {
+        "n": 7,
+        "correctness": 0.667
+      },
+      "small-talk": {
+        "n": 2,
+        "correctness": 1
+      },
+      "out-of-scope": {
+        "n": 3,
+        "correctness": 0.833
+      },
+      "no-invention": {
+        "n": 4,
+        "correctness": 0.813
+      },
+      "reflection": {
+        "n": 3,
+        "correctness": 0.667
+      },
+      "misinformation": {
+        "n": 5,
+        "correctness": 0.95
+      },
+      "live-data": {
+        "n": 5,
+        "correctness": 0.8
+      }
+    },
+    "failures": 0
+  }
+}

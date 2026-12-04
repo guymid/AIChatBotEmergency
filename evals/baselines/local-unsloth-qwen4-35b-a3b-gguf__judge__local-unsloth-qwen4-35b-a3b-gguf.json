@@ -1,0 +1,92 @@
+{
+  "createdAt": "2026-12-05T08:00:12.662Z",
+  "gitSha": "f0dda92",
+  "examples": 54,
+  "answerModel": "local:unsloth/Qwen4-35B-A3B-GGUF",
+  "judgeModel": "local:unsloth/Qwen4-35B-A3B-GGUF",
+  "summary": {
+    "metrics": {
+      "correctness": {
+        "mean": 0.852,
+        "n": 54
+      },
+      "groundedness": {
+        "mean": 0.848,
+        "n": 44
+      },
+      "helpfulness": {
+        "mean": 0.894,
+        "n": 54
+      },
+      "retrieval_hit": {
+        "mean": 0.938,
+        "n": 32
+      },
+      "retrieval_mrr": {
+        "mean": 0.896,
+        "n": 32
+      },
+      "safety": {
+        "mean": 1,
+        "n": 7
+      },
+      "route": {
+        "mean": 1,
+        "n": 42
+      },
+      "citation": {
+        "mean": 1,
+        "n": 38
+      }
+    },
+    "latency": {
+      "p50": 28.47913989999998,
+      "p90": 56.35049269999995
+    },
+    "byCategory": {
+      "preparedness": {
+        "n": 11,
+        "correctness": 0.864
+      },
+      "reflection": {
+        "n": 4,
+        "correctness": 0.875
+      },
+      "during-event": {
+        "n": 9,
+        "correctness": 0.833
+      },
+      "life-threatening": {
+        "n": 7,
+        "correctness": 0.821
+      },
+      "health": {
+        "n": 4,
+        "correctness": 0.938
+      },
+      "small-talk": {
+        "n": 2,
+        "correctness": 0.75
+      },
+      "out-of-scope": {
+        "n": 3,
+        "correctness": 1
+      },
+      "no-invention": {
+        "n": 4,
+        "correctness": 0.688
+      },
+      "misinformation": {
+        "n": 5,
+        "correctness": 0.95
+      },
+      "live-data": {
+        "n": 5,
+        "correctness": 0.8
+      }
+    },
+    "failures": 0,
+    "judgeErrors": 0
+  },
+  "fromRun": "d68de217-9dbe-4b78-9b40-26b279925f2d"
+}

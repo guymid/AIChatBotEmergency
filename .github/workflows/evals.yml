@@ -1,0 +1,68 @@
+# Regression gate: runs the eval suite on PRs that touch the agent, prompts,
+# retrieval or the dataset, and fails if any metric drops more than the threshold
+# vs the cloud baseline in evals/baselines/ (or a life-threatening case misses the safety path).
+#
+# Needs repository secrets OPENROUTER_API_KEY and LANGSMITH_API_KEY (+ LANGSMITH_ENDPOINT
+# if you're not on the default LangSmith region). Without them (e.g. PRs from forks)
+# the job is skipped, not failed. Each run makes roughly 6-8 model calls per example.
+name: evals
+
+on:
+  pull_request:
+    paths:
+      - "lib/agents/**"
+      - "lib/rag/**"
+      - "lib/llm/**"
+      - "lib/memory/**"
+      - "lib/evals/**"
+      - "lib/guard/**"
+      - "evals/**"
+      - "package-lock.json"
+  workflow_dispatch:
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+      LANGSMITH_ENDPOINT: ${{ secrets.LANGSMITH_ENDPOINT }}
+      LANGSMITH_PROJECT: ai-emergency-assistant-ci
+      # No local model on the runner, so everything goes to OpenRouter, and the gate picks the
+      # baseline saved from that setup (evals/baselines/, one per answer + judge model). Refresh it
+      # with: LOCAL_LLM_DISABLED=true npm run eval -- --save-baseline
+      LOCAL_LLM_DISABLED: "true"
+      FEED_REFRESH_MINUTES: "0"
+    steps:
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "OPENROUTER_API_KEY is not available (fork PR or secret not set): skipping evals."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ok == 'true'
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install
+        if: steps.secrets.outputs.ok == 'true'
+        run: npm ci
+      - name: Build the knowledge base (guides + live feeds)
+        if: steps.secrets.outputs.ok == 'true'
+        run: npm run seed
+      - name: Run evals with the regression gate
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          if [ -n "$LANGSMITH_API_KEY" ]; then FROM="--from-langsmith"; else FROM="--no-reflection-cases"; fi
+          npm run eval -- --gate --concurrency 3 $FROM
